@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Management | AgriVision</title>
+  <link rel="stylesheet" href="/frontend/style.css">
+  <link rel="stylesheet" href="/frontend/farm-management.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">🌾 <span>AgriIntel AI</span></div>
+    <nav>
+      <a href="/" class="nav-item">📊 Dashboard</a>
+      <a href="/#market-prices" class="nav-item">💰 Market Prices</a>
+      <a href="/#intelligence" class="nav-item">🧠 Market Intelligence</a>
+      <a href="/frontend/farm-management.html" class="nav-item active">🌱 Farm Management</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <small>Module</small><strong>Farm & Plot Management</strong>
+      <div class="status"><span></span> API Connected</div>
+    </div>
+  </aside>
+
+  <main class="main-content farm-main">
+    <header class="topbar farm-topbar">
+      <div><h1>Farm Management</h1><p>Register your farms and manage individual plots.</p></div>
+      <button id="openFarmForm" class="refresh-btn">+ Add Farm</button>
+    </header>
+
+    <div id="message" class="farm-message" role="status" hidden></div>
+
+    <section class="farm-stats">
+      <article class="farm-stat-card"><span>Registered Farms</span><strong id="farmCount">0</strong></article>
+      <article class="farm-stat-card"><span>Plots in Selected Farm</span><strong id="plotCount">0</strong></article>
+      <article class="farm-stat-card"><span>Area in Acres</span><strong id="areaCount">0.00</strong><small>Only plots measured in acres are included.</small></article>
+    </section>
+
+    <section id="farmFormPanel" class="panel" hidden>
+      <div class="panel-header"><h2 id="farmFormTitle">Register a farm</h2><p>Enter the farm location and basic details.</p></div>
+      <form id="farmForm" class="farm-form">
+        <input type="hidden" id="farmId">
+        <label>Farm name *<input id="farmName" required maxlength="120" placeholder="e.g. Main Farm"></label>
+        <div class="farm-grid">
+          <label>Village<input id="farmVillage" maxlength="120"></label>
+          <label>Taluka<input id="farmTaluka" maxlength="120"></label>
+          <label>District<input id="farmDistrict" maxlength="120"></label>
+          <label>State *<input id="farmState" required maxlength="120" value="Maharashtra"></label>
+        </div>
+        <label>Notes<textarea id="farmNotes" rows="2" maxlength="3000"></textarea></label>
+        <div class="farm-form-actions"><button class="refresh-btn" type="submit">Save Farm</button><button id="cancelFarmForm" class="clear-btn" type="button">Cancel</button></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="farm-panel-heading"><div><h2>Your Farms</h2><p>Select a farm to view its plots.</p></div><select id="farmSelect" aria-label="Select a farm"><option value="">No farms registered</option></select></div>
+      <div id="farmDetails" class="farm-details" hidden>
+        <div><h3 id="selectedFarmName"></h3><p id="selectedFarmLocation"></p><p id="selectedFarmNotes"></p></div>
+        <div class="farm-form-actions"><button id="editFarmBtn" class="clear-btn" type="button">Edit Farm</button><button id="deleteFarmBtn" class="farm-danger" type="button">Delete Farm</button></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="farm-panel-heading">
+        <div><h2>Plots</h2><p>Record land area, soil type and irrigation method.</p></div>
+        <button id="openPlotForm" class="refresh-btn" disabled>+ Add Plot</button>
+      </div>
+      <div id="plotFormPanel" class="farm-plot-form-wrap" hidden>
+        <form id="plotForm" class="farm-form">
+          <label>Plot name *<input id="plotName" required maxlength="120" placeholder="e.g. Plot A"></label>
+          <div class="farm-grid">
+            <label>Area *<input id="plotArea" required type="number" min="0.001" step="0.001"></label>
+            <label>Area unit<select id="plotAreaUnit"><option value="acre">Acre</option><option value="hectare">Hectare</option><option value="guntha">Guntha</option><option value="sq_meter">Square meter</option></select></label>
+            <label>Soil type<select id="plotSoil"><option value="">Select soil type</option><option value="black">Black</option><option value="alluvial">Alluvial</option><option value="red">Red</option><option value="laterite">Laterite</option><option value="sandy">Sandy</option><option value="clay">Clay</option><option value="loamy">Loamy</option><option value="other">Other</option></select></label>
+            <label>Irrigation method<select id="plotIrrigation"><option value="">Select method</option><option value="rainfed">Rain-fed</option><option value="well">Well</option><option value="borewell">Borewell</option><option value="canal">Canal</option><option value="drip">Drip</option><option value="sprinkler">Sprinkler</option><option value="other">Other</option></select></label>
+          </div>
+          <label>Notes<textarea id="plotNotes" rows="2" maxlength="3000"></textarea></label>
+          <div class="farm-form-actions"><button class="refresh-btn" type="submit">Save Plot</button><button id="cancelPlotForm" class="clear-btn" type="button">Cancel</button></div>
+        </form>
+      </div>
+      <div class="table-container">
+        <table class="farm-table">
+          <thead><tr><th>Plot</th><th>Area</th><th>Soil</th><th>Irrigation</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="plotsBody"><tr><td colspan="6" class="empty">Select a farm to see plots.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer><p>AgriVision Farm Management · Phase 1</p><p>Farm records are stored in your configured PostgreSQL database.</p></footer>
+  </main>
+  <script src="/frontend/farm-management.js"></script>
+</body>
+</html>

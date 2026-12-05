@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgriVision | AI Crop Advisor</title>
+  <link rel="stylesheet" href="/frontend/crop-management.css">
+  <style>
+    .hint{font-size:13px;color:#6c7a70;margin-top:6px}.result{white-space:pre-wrap;line-height:1.65;background:#f7faf8;border:1px solid #e1e8e3;border-radius:9px;padding:20px;min-height:80px}.disclaimer{font-size:12px;color:#795b16;background:#fff8e5;border-radius:8px;padding:12px;margin-top:12px}.top nav a{margin-left:14px;color:#287c4c;text-decoration:none;font-weight:bold}.intro{color:#6c7a70;margin-top:-8px;margin-bottom:18px}.wide{grid-column:1/-1}@media(max-width:700px){.wide{grid-column:auto}}
+  </style>
+</head>
+<body>
+<header class="top"><div><h1>🤖 AI Crop Advisor</h1><p>Get crop-planning suggestions using your farm and plot details.</p></div><nav><a href="/">← Dashboard</a><a href="/frontend/farm-management.html">Farm Management</a></nav></header>
+<main>
+  <section class="panel"><h2>Farm conditions</h2><p class="intro">Select an existing plot to use its saved location, soil, irrigation and area, or enter details manually.</p>
+    <form id="advisorForm"><div class="grid">
+      <label>Farm (optional)<select id="farmId"><option value="">Enter details manually</option></select></label>
+      <label>Plot (optional)<select id="plotId" disabled><option value="">Select farm first</option></select></label>
+      <label>Location / district<input id="location" maxlength="200" placeholder="e.g. Phaltan, Satara, Maharashtra"></label>
+      <label>Soil type<select id="soilType"><option value="">Not sure / not provided</option><option value="black">Black soil</option><option value="alluvial">Alluvial soil</option><option value="red">Red soil</option><option value="laterite">Laterite soil</option><option value="sandy">Sandy soil</option><option value="clay">Clay soil</option><option value="loamy">Loamy soil</option><option value="other">Other</option></select></label>
+      <label>Irrigation method<select id="irrigation"><option value="">Not provided</option><option value="rainfed">Rainfed</option><option value="well">Well</option><option value="borewell">Borewell</option><option value="canal">Canal</option><option value="drip">Drip</option><option value="sprinkler">Sprinkler</option><option value="other">Other</option></select></label>
+      <label>Area (manual only)<input id="area" type="number" min="0.001" step="0.001" placeholder="e.g. 2"></label>
+      <label>Area unit<select id="areaUnit"><option value="acre">Acre</option><option value="hectare">Hectare</option><option value="guntha">Guntha</option><option value="sq_meter">Square metre</option></select></label>
+      <label>Season *<select id="season" required><option value="">Select season</option><option>Kharif</option><option>Rabi</option><option>Summer</option><option>Year-round / perennial</option><option>Other</option></select></label>
+      <label>Water availability<select id="water"><option>moderate</option><option>limited</option><option>abundant</option><option>rain-dependent</option></select></label>
+      <label>Budget (₹, optional)<input id="budget" type="number" min="0" step="100" placeholder="e.g. 25000"></label>
+      <label>Preferred language<select id="language"><option>English</option><option>Marathi</option><option>Hindi</option></select></label>
+      <label class="wide">Main goal<input id="goal" maxlength="300" value="balanced yield and profitability" placeholder="e.g. low water use, short duration, or balanced profitability"></label>
+    </div><p class="hint">AI advice is general guidance. It does not use live weather or live market prices in this first version.</p><div class="actions"><button id="getAdviceBtn" type="submit">Get AI Crop Advice</button><button class="secondary" type="reset">Clear</button></div><p id="formMessage" class="message" role="status"></p></form>
+  </section>
+  <section class="panel"><h2>Recommendation</h2><div id="result" class="result">Your AI crop recommendations will appear here.</div><div class="disclaimer" id="disclaimer">Verify crop selection, planting window, seed variety and input decisions with your local agriculture officer or Krishi Vigyan Kendra before acting.</div></section>
+</main><script src="/frontend/ai-crop-advisor.js"></script>
+</body></html>

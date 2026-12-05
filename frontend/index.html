@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AgriIntel AI - Market Intelligence</title>
+
+    <link
+        rel="stylesheet"
+        href="/frontend/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🌾
+            <span>AgriIntel AI</span>
+        </div>
+
+
+        <nav>
+
+            <a
+                href="#"
+                class="nav-item active"
+            >
+                📊 Dashboard
+            </a>
+
+
+            <a
+                href="#market-prices"
+                class="nav-item"
+            >
+                💰 Market Prices
+            </a>
+
+
+            <a
+                href="#intelligence"
+                class="nav-item"
+            >
+                🧠 Market Intelligence
+            </a>
+
+
+            <a
+                href="#analytics"
+                class="nav-item"
+            >
+                📈 Analytics
+            </a>
+
+            <a
+                href="/frontend/crop-management.html"
+                class="nav-item"
+            >
+                🌾 Crop Planning & Records
+            </a>
+
+            <a
+                href="/frontend/ai-crop-advisor.html"
+                class="nav-item"
+            >
+                🤖 AI Crop Advisor
+            </a>
+
+            <a
+                href="/frontend/farm-management.html"
+                class="nav-item"
+            >
+                🌱 Farm Management
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div>
+
+                <small>
+                    Data Source
+                </small>
+
+                <strong>
+                    Government of India
+                </strong>
+
+            </div>
+
+
+            <div class="status">
+
+                <span></span>
+
+                API Connected
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Market Intelligence
+                </h1>
+
+                <p>
+                    AI-powered agriculture market price dashboard
+                </p>
+
+            </div>
+
+
+            <button
+                id="refreshBtn"
+                class="refresh-btn"
+                onclick="loadDashboard()"
+            >
+
+                🔄 Refresh Data
+
+            </button>
+
+        </header>
+
+
+
+        <!-- =========================
+             STAT CARDS
+        ========================== -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📦
+                </div>
+
+                <div>
+
+                    <p>
+                        Total Records
+                    </p>
+
+                    <h2 id="totalRecords">
+                        -
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🌾
+                </div>
+
+                <div>
+
+                    <p>
+                        Commodities
+                    </p>
+
+                    <h2 id="commodityCount">
+                        -
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🏪
+                </div>
+
+                <div>
+
+                    <p>
+                        Markets
+                    </p>
+
+                    <h2 id="marketCount">
+                        -
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📍
+                </div>
+
+                <div>
+
+                    <p>
+                        States
+                    </p>
+
+                    <h2 id="stateCount">
+                        -
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             FILTERS
+        ========================== -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Market Prices</h2>
+
+                    <p>
+                        Select filters to view mandi prices
+                    </p>
+                </div>
+            </div>
+
+            <div class="filters">
+
+                <!-- STATE -->
+
+                <div class="filter-group">
+
+                    <label for="stateFilter">
+                        State
+                    </label>
+
+                    <select id="stateFilter">
+                        <option value="">
+                            All States
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <!-- DISTRICT -->
+
+                <div class="filter-group">
+
+                    <label for="districtFilter">
+                        District
+                    </label>
+
+                    <select id="districtFilter">
+
+                        <option value="">
+                            All Districts
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- COMMODITY -->
+
+                <div class="filter-group">
+
+                    <label for="commodityFilter">
+                        Commodity
+                    </label>
+
+                    <select id="commodityFilter">
+
+                        <option value="">
+                            All Commodities
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div class="filter-group">
+
+                    <label for="dateFilter">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dateFilter"
+                    >
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <button
+                    class="search-btn"
+                    onclick="searchPrices()"
+                >
+                    🔍 Search
+                </button>
+
+
+                <!-- CLEAR -->
+
+                <button
+                    class="clear-btn"
+                    onclick="clearFilters()"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             MARKET TABLE
+        ========================== -->
+
+        <section
+            id="market-prices"
+            class="panel"
+        >
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>
+                        Latest Market Prices
+                    </h2>
+
+                    <p id="tableStatus">
+                        Loading market data...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                State
+                            </th>
+
+                            <th>
+                                District
+                            </th>
+
+                            <th>
+                                Market
+                            </th>
+
+                            <th>
+                                Commodity
+                            </th>
+
+                            <th>
+                                Variety
+                            </th>
+
+                            <th>
+                                Arrival Date
+                            </th>
+
+                            <th>
+                                Min Price
+                            </th>
+
+                            <th>
+                                Max Price
+                            </th>
+
+                            <th>
+                                Modal Price
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="marketTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             INTELLIGENCE
+        ========================== -->
+
+        <section
+            id="intelligence"
+            class="intelligence-grid"
+        >
+
+
+            <!-- Commodity Analysis -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            🌾 Commodity Analysis
+                        </h2>
+
+                        <p>
+                            Select a commodity to analyze
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="analysis-form">
+
+                    <input
+                        type="text"
+                        id="analysisCommodity"
+                        placeholder="Enter commodity"
+                    >
+
+
+                    <button
+                        onclick="analyzeCommodity()"
+                    >
+
+                        Analyze
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="commodityAnalysis"
+                    class="analysis-result"
+                >
+
+                    <p class="empty">
+                        No analysis yet.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Best Market -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            🏆 Best Market
+                        </h2>
+
+                        <p>
+                            Highest modal price
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="bestMarket"
+                    class="best-market"
+                >
+
+                    <div class="empty">
+
+                        No market selected.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             ANALYTICS
+        ========================== -->
+
+        <section
+            id="analytics"
+            class="panel"
+        >
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>
+                        📈 Price Overview
+                    </h2>
+
+                    <p>
+                        Summary of currently loaded market records
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="price-cards">
+
+
+                <div class="price-card">
+
+                    <span>
+                        Highest Modal Price
+                    </span>
+
+                    <strong id="highestPrice">
+                        ₹ -
+                    </strong>
+
+                </div>
+
+
+
+                <div class="price-card">
+
+                    <span>
+                        Lowest Modal Price
+                    </span>
+
+                    <strong id="lowestPrice">
+                        ₹ -
+                    </strong>
+
+                </div>
+
+
+
+                <div class="price-card">
+
+                    <span>
+                        Average Modal Price
+                    </span>
+
+                    <strong id="averagePrice">
+                        ₹ -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                AgriIntel AI © 2026
+            </p>
+
+            <p>
+                Market data powered by Government of India data.gov.in
+            </p>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <script src="/frontend/app.js"></script>
+
+
+</body>
+
+</html>
